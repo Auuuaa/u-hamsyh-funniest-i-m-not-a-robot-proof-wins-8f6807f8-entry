@@ -1,11 +1,22 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-// One sentence, twenty-two words: the password ritual no machine would bother with.
-const proof: string =
-  "My password is wrong, my second guess is wrong, and my third guess is the first one again but typed with conviction.";
+// Proof of humanity: failing a login the same way, three times, on purpose.
+const acts: string[] = [
+  "My password is wrong,",
+  "my second guess is wrong,",
+  "and my third guess is the first one again",
+  "but typed with conviction.",
+];
 
-const outputDir: string = "/output";
-mkdirSync(outputDir, { recursive: true });
+function assemble(parts: string[]): string {
+  return parts.join(" ");
+}
 
-const entryPath: string = `${outputDir}/entry.txt`;
-writeFileSync(entryPath, `${proof}\n`, "utf8");
+const sentence: string = assemble(acts);
+
+const targetDir: string = "/output";
+mkdirSync(targetDir, { recursive: true });
+
+const targetFile: string = join(targetDir, "entry.txt");
+writeFileSync(targetFile, sentence + "\n", "utf8");
